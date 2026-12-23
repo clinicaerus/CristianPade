@@ -29,7 +29,7 @@ h1{font-size:clamp(40px,6.4vw,76px)}.tit p{font-size:clamp(17px,1.7vw,21px);max-
 <nav aria-label="Secciones"><a href="#episodio">Episodio</a><a href="#personajes">Personajes</a><a href="#marca">Tu marca</a><a href="#temporada">Temporada</a></nav>
 <div class="tit"><h1>Remate y Globo</h1><p>Una raqueta que nunca se equivoca. Otra que nunca tiene prisa. Y la grada llena para verlo.</p></div></div>
 <canvas id="vivo" role="img" aria-label="Partido de pádel animado entre dos raquetas con el público en la grada"></canvas>
-<div class="bajo"><a class="b s" href="#episodio">Ver el episodio 1</a><button class="b" id="pa1" aria-pressed="true">Remate contra Globo</button><button class="b" id="pa2" aria-pressed="false">Stiga contra Puma</button><button class="b" id="ola">Animar a la grada</button></div>
+<div class="bajo"><a class="b s" href="#episodio">Ver el episodio 1</a><button class="b" id="pa1" aria-pressed="true">Remate contra Globo</button><button class="b" id="pa2" aria-pressed="false">Glaciar contra Chispa</button><button class="b" id="ola">Animar a la grada</button></div>
 </header>
 
 <style>
@@ -49,8 +49,7 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:clamp(10px,1.6vw,
 .duo canvas{height:440px;margin-top:auto;cursor:pointer}
 @media(max-width:620px){.duo{grid-template-columns:1fr}.duo canvas{height:380px}}
 </style>
-<section id="personajes" aria-label="Personajes"><div class="duo" id="duo"></div>
-<p style="padding:16px max(5vw,16px,calc(50vw - 620px));max-width:none;font-size:15px">Stiga y Puma son una propuesta de diseño no oficial, sin relación con esas marcas ni aprobada por ellas.</p></section>
+<section id="personajes" aria-label="Personajes"><div class="duo" id="duo"></div></section>
 
 <style>
 #marca .ca{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between;margin-bottom:28px}
@@ -84,10 +83,10 @@ input[type=color]{width:100%;height:46px;border:2px solid var(--ink);border-radi
 footer{background:var(--ink);color:#fff;padding:26px max(5vw,16px,calc(50vw - 620px));display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px}footer a{color:var(--lime)}
 </style>
 <section class="band" id="temporada"><h2>Lo que viene en la temporada</h2><ol>
-<li><h3>La otra semifinal</h3><p>Stiga contra Puma. Una calcula cada golpe; la otra ya ha celebrado tres veces antes del saque.</p></li>
+<li><h3>La otra semifinal</h3><p>Glaciar contra Chispa. Una calcula cada golpe; la otra ya ha celebrado tres veces antes del saque.</p></li>
 <li><h3>Dobles</h3><p>Remate y Globo, en el mismo equipo. Remate grita «¡Es mía!» en todas. Globo la deja.</p></li>
 <li><h3>La final</h3><p>Remate, eliminada, ensaya igualmente su discurso de campeona en la grada. Es el episodio pensado para anunciar un torneo real.</p></li></ol></section>
-<footer><span>Remate y Globo, serie de animación. Voces generadas por ordenador; las de Remate, Stiga y Puma parten del corpus Sharvard (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), modificado.</span><a href="#inicio">Volver arriba</a></footer>
+<footer><span>Remate y Globo, serie de animación. Voces generadas por ordenador; las de Remate, Glaciar y Chispa parten del corpus Sharvard (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), modificado.</span><a href="#inicio">Volver arriba</a></footer>
 
 <script src="raq.js"></script><script src="voces.js"></script>
 <script>{
@@ -142,7 +141,7 @@ const au=new Audio();let quien=null;
 const callar=()=>{au.pause();if(quien){quien.habla=null;if(quien.a==='hablar')quien.a=null;quien=null}};
 function decir(k,A){v.pause();callar();au.src='voces/'+k+'.mp3';au.play().then(()=>{quien=A;A.hacer('hablar');A.habla=()=>{const e=VOCES[k][Math.floor((au.currentTime-.06)*30)];return e===undefined?0:e*.95+.05}}).catch(()=>{})}
 au.onended=callar;
-const PJ=[['R','Remate','#ffd3cc','Pura potencia. Presume antes, durante y después del punto. Si falla, la culpa es de otro.',[['r1','Presentarse'],['r2','Provocar'],['r5','Excusarse']],X.yo],['G','Globo','#ddf247','Puro control. Habla poco, no corre nunca y siempre acaba ganando el punto.',[['g1','Presentarse'],['g5','Responder'],['g7','Rematar la faena']],X.hombros],['S','Stiga','#bfe3ff','Fría y metódica. Mide el ángulo, el viento y la paciencia de su rival antes de cada golpe.',[['s1','Hablar']],X.senala],['P','Puma','#ffd98a','Rapidísima e impaciente. Celebra el punto antes de que la pelota haya botado.',[['p1','Hablar']],X.jarras]];
+const PJ=[['R','Remate','#ffd3cc','Pura potencia. Presume antes, durante y después del punto. Si falla, la culpa es de otro.',[['r1','Presentarse'],['r2','Provocar'],['r5','Excusarse']],X.yo],['G','Globo','#ddf247','Puro control. Habla poco, no corre nunca y siempre acaba ganando el punto.',[['g1','Presentarse'],['g5','Responder'],['g7','Rematar la faena']],X.hombros],['S','Glaciar','#bfe3ff','Fría y metódica. Mide el ángulo, el viento y la paciencia de su rival antes de cada golpe.',[['s1','Hablar']],X.senala],['P','Chispa','#ffd98a','Rapidísima e impaciente. Celebra el punto antes de que la pelota haya botado.',[['p1','Hablar']],X.jarras]];
 $('duo').innerHTML=PJ.map(([q,n,f,d,vs])=>`<article style="background:${f}"><h2>${n}</h2><p>${d}</p><div class="fr" data-q="${q}">${vs.map(x=>`<button class="b" data-k="${x[0]}">${x[1]}</button>`).join('')}${['correr','rematar','celebrar','caer'].map(a=>`<button class="b h" data-a="${a}">${a[0].toUpperCase()+a.slice(1)}</button>`).join('')}</div><canvas id="p${q}" role="img" aria-label="${n} en movimiento"></canvas></article>`).join('');
 for(const[q,,,,,g]of PJ){const A=actor($('p'+q),q,()=>CH[q],{gesto:g});document.querySelector(`[data-q=${q}]`).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)decir(b.dataset.k,A);else{if(quien===A)callar();A.hacer(b.dataset.a)}}}
 

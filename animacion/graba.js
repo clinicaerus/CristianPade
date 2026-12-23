@@ -1,0 +1,6 @@
+const {createCanvas,GlobalFonts}=require('@napi-rs/canvas'),fs=require('fs'),{spawn}=require('child_process');for(const w of[400,600,800])GlobalFonts.registerFromPath(`../o${w}.ttf`,'Outfit');
+const R=require('../raq.js'),E=require('./ep.js')(R,JSON.parse(fs.readFileSync('env.json')));const cv=createCanvas(1920,1080),c=cv.getContext('2d');
+const fr=(i,t)=>{c.reset?.();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.save();E[i][0](c,t);c.restore()};
+(async()=>{const[m,...a]=process.argv.slice(2);
+if(m==='hoja'){const o=createCanvas(1920,360*Math.ceil(a.length/3)),q=o.getContext('2d');a.forEach((s,k)=>{const[i,t]=s.split(':');fr(+i,+t);q.drawImage(cv,k%3*640,Math.floor(k/3)*360,640,360)});fs.writeFileSync('hoja.png',o.toBuffer('image/png'))}
+else for(const i of a){const n=Math.round(E[i][1]*30),p=spawn('ffmpeg',`-y -v error -f rawvideo -pix_fmt rgba -s 1920x1080 -r 30 -i - -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -crf 20 -preset veryfast -colorspace bt709 -color_primaries bt709 -color_trc bt709 z${i}_tmp.mp4`.split(' '),{stdio:['pipe','inherit','inherit']});for(let k=0;k<n;k++){fr(i,k/30);if(!p.stdin.write(Buffer.from(cv.data())))await new Promise(r=>p.stdin.once('drain',r))}p.stdin.end();await new Promise((r,j)=>p.on('close',x=>x?j(x):(fs.renameSync(`z${i}_tmp.mp4`,`z${i}.mp4`),r())))}})()

@@ -20,8 +20,8 @@ function s0(c,t){c.fillStyle=PALE;c.fillRect(0,0,1920,1080);c.save();cam(c,960,5
  A(1,'G',780,-1,seq(t,[[0,res(X.idle,t)],[1.5,{...X.brazos,lean:-10,hA:[60,-104],hB:[-64,-100]},.9],[2.8,res(X.idle,t),.8],[4.3,res(X.hombros,t),.4]]),{lid:t>1.6&&t<2.8?1:.45,brow:[-2,-.05,0],boca:t>1.7&&t<2.8?'o':'recta',look:[.7,.1]});
  const gp=t*2.1%1.6;A(2,'S',1112,1,golpe(res(X.lista,t),'drive',gp-.7),{lid:.32,brow:[-6,0,8],boca:'recta',look:[.6,.05]});
  A(3,'P',1530,-1,corre(u=>-430*u,t,.88,-1,X.lista),{lid:.08,brow:[2,-.4,0],boca:'pilla',look:[.6,0],vx:180});
- for(const[x,n]of[[430,'Remate'],[780,'Globo'],[1112,'Stiga'],[1530,'Puma']])letra(c,n,x,902,42,W,600,1,'center');for(const x of[605,1315])letra(c,'contra',x,330,30,LIME,400,1,'center');
- letra(c,'Stiga y Puma: propuesta no oficial, sin relación con las marcas',960,953,21,W,400,.85,'center');c.restore()}
+ for(const[x,n]of[[430,'Remate'],[780,'Globo'],[1112,'Glaciar'],[1530,'Chispa']])letra(c,n,x,902,42,W,600,1,'center');for(const x of[605,1315])letra(c,'contra',x,330,30,LIME,400,1,'center');
+ c.restore()}
 function s1(c,t){c.fillStyle=COB;c.fillRect(0,0,1920,1080);const px=u=>kf(u,[[0,2500],[.05,2440],[.85,1370],[1.0,1370]]),x=px(t),S=1.72;
  let p=corre(px,t,S,-1,seq(t,[[0,X.lista],[.86,{...X.lista,lean:-16,hy:44,fA:[70,0,-8]},.12],[1.05,res(X.yo,t),.32],[1.55,{...res(X.yo,t),hA:[22+10*Math.max(0,sin(t*14)),28]},.2],[2.0,{...res(X.brazos,t),hA:[96,-50],hB:[-96,-46],eA:1,rk:-60+20*sin(t*8)},.3],[2.95,{...res(X.jarras,t),lean:-10},.3]]));
  if(t<.95){for(let i=0;i<5;i++)ln(c,8,'rgba(255,255,255,.35)',[x+260+i*30,330+i*140],[x+520+i*50,330+i*140])}

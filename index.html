@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Remate y Globo</title>
+<meta name="claude:search" content="Web de una serie de animación sobre raquetas de pádel con cuerpo de deportista. Arriba se juega un partido animado en directo con público; debajo se ve el primer episodio con voces, se salta a cada frase, se hace correr, rematar, celebrar o caer a cuatro personajes y se viste una raqueta con los colores de una marca o torneo. Dibujo animado plano en azul pista, coral y lima.">
+<meta name="description" content="Serie de animación de raquetas de pádel con mucha personalidad.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#101a3a;--cob:#2340c8;--coral:#ff5240;--lime:#ddf247}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Outfit,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(32px,4.4vw,50px)}p{margin:0;max-width:60ch}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px,calc(50vw - 620px))}
+button,input{font:inherit;color:inherit}button{cursor:pointer}canvas{display:block;width:100%}
+.b{display:inline-block;border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:600;font-size:16px;text-decoration:none;background:var(--ink);color:#fff}.b:hover{background:var(--cob)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--cob);color:#fff}
+.cab{padding:0 max(5vw,16px,calc(50vw - 620px)) clamp(18px,2.4vw,30px)}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;justify-content:flex-end}nav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:12px 0;min-height:44px}nav a:hover{color:var(--lime)}
+.tit{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px}
+h1{font-size:clamp(40px,6.4vw,76px)}.tit p{font-size:clamp(17px,1.7vw,21px);max-width:32ch}
+#vivo{height:clamp(300px,54vh,600px);background:#c3cfe6;touch-action:manipulation;cursor:pointer}
+.bajo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px max(5vw,16px,calc(50vw - 620px)) 22px}.bajo .b{background:#fff;color:var(--ink)}.bajo .b.s{background:var(--lime)}.bajo .b[aria-pressed=true]{outline:3px solid var(--lime);outline-offset:2px}
+</style>
+<header class="top" id="inicio"><div class="cab">
+<nav aria-label="Secciones"><a href="#episodio">Episodio</a><a href="#personajes">Personajes</a><a href="#marca">Tu marca</a><a href="#temporada">Temporada</a></nav>
+<div class="tit"><h1>Remate y Globo</h1><p>Una raqueta que nunca se equivoca. Otra que nunca tiene prisa. Y la grada llena para verlo.</p></div></div>
+<canvas id="vivo" role="img" aria-label="Partido de pádel animado entre dos raquetas con el público en la grada"></canvas>
+<div class="bajo"><a class="b s" href="#episodio">Ver el episodio 1</a><button class="b" id="pa1" aria-pressed="true">Remate contra Globo</button><button class="b" id="pa2" aria-pressed="false">Stiga contra Puma</button><button class="b" id="ola">Animar a la grada</button></div>
+</header>
+
+<style>
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:clamp(10px,1.6vw,22px);background:#1b33a6;margin:26px 0 30px}
+#lin{display:flex;flex-direction:column;gap:8px}
+#lin button{border:0;border-radius:24px;padding:11px 20px;min-height:44px;max-width:88%;text-align:left;font-size:18px;background:#ffd3cc;align-self:flex-start;border-bottom-left-radius:5px;transition:transform .15s}
+#lin button.g{background:#c5f0ea;align-self:flex-end;border-radius:24px;border-bottom-right-radius:5px}#lin button.n{background:var(--ink);color:#fff;align-self:center;text-align:center;border-radius:24px}
+#lin button:hover{transform:translateY(-2px)}#lin button.on{background:var(--cob);color:#fff}
+</style>
+<section class="band" id="episodio"><h2>Episodio 1: ¡Es mía!</h2><p style="margin-top:12px">Semifinal del Gran Torneo. Remate lo tiene todo controlado hasta que Globo le lanza un globo altísimo. Pulsa una frase y el vídeo salta a ese momento.</p>
+<video id="v" controls playsinline preload="metadata" poster="portada.jpg" src="episodio-1.mp4" aria-label="Episodio 1: ¡Es mía!"></video><div id="lin"></div></section>
+
+<style>
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.duo article{padding:clamp(30px,4.4vw,56px) max(3vw,14px) 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.duo p{margin:10px 0 16px;max-width:36ch}.fr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.fr .b{padding:9px 16px}.fr .h{background:#fff;color:var(--ink)}.fr .h:hover{background:var(--lime)}
+.duo canvas{height:440px;margin-top:auto;cursor:pointer}
+@media(max-width:620px){.duo{grid-template-columns:1fr}.duo canvas{height:380px}}
+</style>
+<section id="personajes" aria-label="Personajes"><div class="duo" id="duo"></div>
+<p style="padding:16px max(5vw,16px,calc(50vw - 620px));max-width:none;font-size:15px">Stiga y Puma son una propuesta de diseño no oficial, sin relación con esas marcas ni aprobada por ellas.</p></section>
+
+<style>
+#marca .ca{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px)}
+#pre{border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;padding:0 0 0 clamp(20px,3.4vw,44px);min-height:400px;overflow:hidden}
+#pre strong{display:block;font-weight:800;font-size:clamp(27px,3.5vw,46px);line-height:1.05;overflow-wrap:anywhere}#pre span{display:block;margin-top:12px;font-size:clamp(16px,1.6vw,20px)}#cm{height:400px}
+.ctl{display:grid;gap:16px;align-content:start}.ctl label.t{display:grid;gap:5px;font-weight:600}
+.ctl input[type=text]{font-weight:400;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;min-height:46px;width:100%;background:#fff}
+.fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.fila label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input[type=color]{width:100%;height:46px;border:2px solid var(--ink);border-radius:12px;padding:3px;background:#fff;cursor:pointer}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op button{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:8px 16px;min-height:44px;font-weight:600;font-size:16px}.op button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="marca">
+<div class="ca"><h2>Una raqueta con tu marca</h2><p>Escribe un nombre, elige colores y mira cómo se mueve la raqueta de tu tienda, tu club o tu torneo.</p></div>
+<div class="lab"><div id="pre"><div><strong id="pn"></strong><span id="pd"></span></div><canvas id="cm" aria-hidden="true"></canvas></div>
+<div class="ctl">
+<label class="t">Marca o torneo<input type="text" id="nombre" maxlength="40"></label>
+<label class="t">Frase o fecha<input type="text" id="frase" maxlength="60"></label>
+<div class="op" role="group" aria-label="Forma"><button id="f-d" data-f="d">Diamante</button><button id="f-r" data-f="r">Redonda</button></div>
+<div class="fila"><label>Cara<input type="color" id="c-cara"></label><label>Ropa<input type="color" id="c-marco"></label><label>Cinta<input type="color" id="c-cinta"></label><label>Fondo<input type="color" id="c-fondo"></label></div>
+<div class="op" id="pal" role="group" aria-label="Combinaciones de ejemplo"></div>
+<small style="font-size:14px">Nombre, fecha y combinaciones de ejemplo.</small>
+</div></div></section>
+
+<style>
+#temporada{background:var(--cob);color:#fff}
+#temporada ol{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+#temporada li{border-top:4px solid var(--lime);padding-top:16px}#temporada h3{font-size:26px;margin-bottom:8px}
+@media(max-width:760px){#temporada ol{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:#fff;padding:26px max(5vw,16px,calc(50vw - 620px));display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px}footer a{color:var(--lime)}
+</style>
+<section class="band" id="temporada"><h2>Lo que viene en la temporada</h2><ol>
+<li><h3>La otra semifinal</h3><p>Stiga contra Puma. Una calcula cada golpe; la otra ya ha celebrado tres veces antes del saque.</p></li>
+<li><h3>Dobles</h3><p>Remate y Globo, en el mismo equipo. Remate grita «¡Es mía!» en todas. Globo la deja.</p></li>
+<li><h3>La final</h3><p>Remate, eliminada, ensaya igualmente su discurso de campeona en la grada. Es el episodio pensado para anunciar un torneo real.</p></li></ol></section>
+<footer><span>Remate y Globo, serie de animación. Voces generadas por ordenador; las de Remate, Stiga y Puma parten del corpus Sharvard (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), modificado.</span><a href="#inicio">Volver arriba</a></footer>
+
+<script src="raq.js"></script><script src="voces.js"></script>
+<script>{
+const $=i=>document.getElementById(i),{X,CH,kf,mix,ss,cl,golpe,corre,persona,bola,res,seq,Peloteo}=Raq,sin=Math.sin;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,ahora=()=>performance.now()/1000;
+
+// ---------- un solo bucle dibuja los lienzos que se ven
+const lienzos=[];
+function lienzo(cv,pinta){const o={cv,pinta,ve:false,c:cv.getContext('2d')};lienzos.push(o);vis.observe(cv);return o}
+const vis=new IntersectionObserver(es=>es.forEach(e=>{const o=lienzos.find(l=>l.cv===e.target);if(o){o.ve=e.isIntersecting;if(o.ve)dib(o,ahora())}}),{rootMargin:'60px'});
+function dib(o,t){const r=Math.min(devicePixelRatio||1,2),w=o.cv.clientWidth,h=o.cv.clientHeight;if(!w)return;if(o.cv.width!==Math.round(w*r)||o.cv.height!==Math.round(h*r)){o.cv.width=Math.round(w*r);o.cv.height=Math.round(h*r)}o.c.setTransform(r,0,0,r,0,0);o.c.clearRect(0,0,w,h);o.c.save();o.pinta(o.c,t,w,h);o.c.restore()}
+let vivoHasta=0;const despierta=s=>vivoHasta=Math.max(vivoHasta,ahora()+s);
+(function bucle(){const t=ahora();if(!quieto||t<vivoHasta)for(const o of lienzos)if(o.ve)dib(o,t);requestAnimationFrame(bucle)})();
+
+// ---------- partido en directo
+const T=9.2,golpes=[{t:.6,q:'R',x:470,k:'remate',arc:16,bote:1},{t:1.7,q:'G',x:1430,k:'drive',arc:110},{t:2.7,q:'R',x:720,k:'drive',arc:90,bote:1},{t:3.7,q:'G',x:1290,k:'drive',arc:120},{t:4.7,q:'R',x:400,k:'globo',arc:420},{t:6.2,q:'G',x:1480,k:'remate',arc:16,bote:1},{t:7.2,q:'R',x:600,k:'drive',arc:100},{t:8.1,q:'G',x:1350,k:'globo',arc:380}];
+const par={a:new Peloteo(golpes,{T}),b:new Peloteo(golpes,{T,ch:{R:CH.S,G:CH.P}})};let cual='a',ale=-9;
+lienzo($('vivo'),(c,t,w,h)=>{const p=par[cual],u=t%T,b=p.bola(u)||[960,500],z=Math.max(h/760,w/1960),an=w/z;const cx=an<1500?cl(b[0],an/2-60,1980-an/2):960,e=t-ale;
+ c.fillStyle='#c3cfe6';c.fillRect(0,0,w,h);c.translate(w/2,h);c.scale(z,z);c.translate(-cx,-1040);
+ Raq.publico(c,t,cl((b[0]-960)/480,-1,1),e<3?1-e/4:.06,b[1]<420?1:0,cx-an/2-60,cx+an/2+60);Raq.pista(c);
+ for(const q of['G','R']){const ch=p.ch[q],x=p.px(q,u),g=p.H.some(k=>k.q===q&&u>k.t-.1&&u<k.t+.5),cal=ch===CH.G||ch===CH.S;if(q==='R')Raq.red(c);
+  persona(c,ch,x,p.y[q],p.s,p.D[q],p.pose(q,u),{t,look:p.mira(q,u,b),lid:cal?.42:0,brow:cal?[-2,-.05,0]:[2,-.35,0],boca:g?(cal?'sonrisa':'risa'):cal?'recta':'pilla',vx:(p.px(q,u+.02)-p.px(q,u-.02))/.04*p.D[q]})}
+ c.globalAlpha=.2;Raq.el(c,b[0],921,18,5,Raq.INK);for(let k=6;k;k--){const m=p.bola(((u-k*.014)+T)%T);if(m){c.globalAlpha=.32-.045*k;Raq.el(c,m[0],m[1],17-k*1.6,17-k*1.6,Raq.LIME)}}c.globalAlpha=1;bola(c,b[0],b[1],18,t*9);
+ for(const k of p.H)Raq.brillo(c,k.p,u-k.t)});
+const elige=k=>{cual=k;$('pa1').setAttribute('aria-pressed',k==='a');$('pa2').setAttribute('aria-pressed',k==='b');despierta(.2)};
+$('pa1').onclick=()=>elige('a');$('pa2').onclick=()=>elige('b');$('ola').onclick=$('vivo').onclick=()=>{ale=ahora();despierta(4)};
+
+// ---------- acciones de los personajes
+const DUR={correr:3.2,rematar:1.7,celebrar:2.6,caer:3.6,hablar:9};
+function pose(q,a,u,t,S,gesto){
+ if(a==='correr')return corre(v=>v*S*620,u,S,1,X.lista);
+ if(a==='rematar')return golpe(res(X.lista,t),'remate',u-.75);
+ if(a==='celebrar')return{...X.brazos,j:Math.abs(sin(u*5.6))*70,rk:-24+20*sin(u*11),fA:[34,0,0],fB:[-38,0,0]};
+ if(a==='caer')return seq(u,[[0,X.lista],[.25,{...X.lista,lean:22,tilt:-14,hA:[96,-40],hB:[-96,-20],rk:-70},.25],[.6,{...X.suelo,j:60,hy:110},.14],[.76,X.suelo,.1],[2.1,{...X.suelo,hA:[40,-40],lean:-14},.3],[2.8,{...X.lista,hy:60},.35],[3.2,X.sacudir,.3]]);
+ if(a==='hablar')return seq(u,[[0,res(X.idle,t)],[.1,{...res(gesto,t),hA:[gesto.hA[0],gesto.hA[1]+8*sin(t*9)]},.3]]);
+ return res({R:X.jarras,G:X.idle,S:X.lista,P:{...X.lista,hy:30+14*Math.abs(sin(t*7))}}[q]||X.jarras,t)}
+const CARA={R:{lid:.18,brow:[4,-.35,14],boca:'pilla'},G:{lid:.42,brow:[-2,-.05,0],boca:'recta'},S:{lid:.3,brow:[-5,0,6],boca:'recta'},P:{lid:.06,brow:[3,-.35,0],boca:'risa'}};
+const parpa=t=>{const u=t%3.7;return u<.16?1-Math.abs(u-.08)/.08:0};
+function actor(cv,q,ch,o={}){const A={a:null,t0:0,sig:ahora()+2+Math.random()*4,habla:null,hacer(a){this.a=a;this.t0=ahora();despierta(DUR[a]+.4)}};
+ lienzo(cv,(c,t,w,h)=>{const S=Math.min(h/690,w/390),u=t-A.t0;if(A.a&&u>DUR[A.a])A.a=null,A.sig=t+2.5+Math.random()*4;
+  if(!A.a&&!quieto&&t>A.sig)A.hacer(['correr','rematar','celebrar','caer'][Math.floor(Math.random()*4)]);
+  const p=pose(q,A.a,u,t,S,o.gesto||X.hombros),k=CARA[q]||CARA.R,f={...k,t,look:[.4+.3*sin(t*.9),.05],vx:A.a==='correr'?620*S:0};f.lid=Math.max(k.lid,parpa(t+q.charCodeAt(0)));
+  if(A.a==='celebrar')f.boca=q==='G'||q==='S'?'sonrisa':'risa';if(A.a==='caer'&&u>.3){f.boca=u<.8?'o':'onda';f.brow=[8,.35,0];f.lid=u<.8?0:.3}
+  if(A.habla){f.habla=A.habla();if(f.habla==null)f.habla=0}
+  if(A.a==='correr')for(let i=0;i<4;i++){const x=w-((t*900*S+i*190)%(w+160));c.globalAlpha=.25;Raq.ln(c,4,Raq.INK,[x,h-24-i*48*S],[x+70*S,h-24-i*48*S])}c.globalAlpha=1;
+  persona(c,ch(),w/2-(A.a==='caer'?30*S:0),h-26*S,S,1,p,f);
+  if(A.a==='rematar'){const d=u-.75,g=Raq.pala(ch(),golpe(X.lista,'remate',0),w/2,h-26*S,S,1);if(d>-.6&&d<.5){const v=d<0?d/.6:d/.25;bola(c,g[0]+(d<0?v*-40*S:v*300*S),g[1]+(d<0?-300*S*v*v:v*260*S),17*S,t*9)}Raq.brillo(c,g,d,Raq.INK,40*S)}});
+ cv.onclick=()=>A.hacer(['correr','rematar','celebrar','caer'][Math.floor(Math.random()*4)]);return A}
+
+// ---------- voces
+const au=new Audio();let quien=null;
+const callar=()=>{au.pause();if(quien){quien.habla=null;if(quien.a==='hablar')quien.a=null;quien=null}};
+function decir(k,A){v.pause();callar();au.src='voces/'+k+'.mp3';au.play().then(()=>{quien=A;A.hacer('hablar');A.habla=()=>{const e=VOCES[k][Math.floor((au.currentTime-.06)*30)];return e===undefined?0:e*.95+.05}}).catch(()=>{})}
+au.onended=callar;
+const PJ=[['R','Remate','#ffd3cc','Pura potencia. Presume antes, durante y después del punto. Si falla, la culpa es de otro.',[['r1','Presentarse'],['r2','Provocar'],['r5','Excusarse']],X.yo],['G','Globo','#ddf247','Puro control. Habla poco, no corre nunca y siempre acaba ganando el punto.',[['g1','Presentarse'],['g5','Responder'],['g7','Rematar la faena']],X.hombros],['S','Stiga','#bfe3ff','Fría y metódica. Mide el ángulo, el viento y la paciencia de su rival antes de cada golpe.',[['s1','Hablar']],X.senala],['P','Puma','#ffd98a','Rapidísima e impaciente. Celebra el punto antes de que la pelota haya botado.',[['p1','Hablar']],X.jarras]];
+$('duo').innerHTML=PJ.map(([q,n,f,d,vs])=>`<article style="background:${f}"><h2>${n}</h2><p>${d}</p><div class="fr" data-q="${q}">${vs.map(x=>`<button class="b" data-k="${x[0]}">${x[1]}</button>`).join('')}${['correr','rematar','celebrar','caer'].map(a=>`<button class="b h" data-a="${a}">${a[0].toUpperCase()+a.slice(1)}</button>`).join('')}</div><canvas id="p${q}" role="img" aria-label="${n} en movimiento"></canvas></article>`).join('');
+for(const[q,,,,,g]of PJ){const A=actor($('p'+q),q,()=>CH[q],{gesto:g});document.querySelector(`[data-q=${q}]`).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)decir(b.dataset.k,A);else{if(quien===A)callar();A.hacer(b.dataset.a)}}}
+
+// ---------- episodio
+const L=[['N','¡Bienvenidos al gran torneo de pádel! Primera semifinal: Remate contra Globo.',.55],['R','¡Hola! Soy Remate. Nunca he perdido.',6.65],['G','Yo soy Globo. No tengo prisa.',11],['R','¿Listo para perder?',14.5],['G','Cuando quieras.',15.95],['R','¡Es mía! ¡Es mía!',23.45],['R','¡Ay!',26.07],['R','Ha sido el viento.',28.8],['G','Es pista cubierta.',30.1],['R','Entonces, el aire acondicionado.',31.95],['G','Punto para mí.',33.95],['R','¡Quiero la revancha!',36.5],['G','Cuando quieras, campeona.',39.25]];
+const v=$('v'),lin=$('lin');
+lin.innerHTML=L.map((l,i)=>`<button data-i="${i}" class="${{G:'g',N:'n'}[l[0]]||''}">${l[1]}</button>`).join('');
+// Si el servidor no permite saltar en el vídeo, se carga entero y se salta después
+async function saltar(t){const q=v.seekable,ir=()=>{v.currentTime=t;v.play().catch(()=>{})};
+ if(v.readyState&&q.length&&q.end(q.length-1)>=t||v.src.startsWith('blob:'))return ir();
+ try{const b=await(await fetch('episodio-1.mp4',{cache:'no-store'})).blob();v.addEventListener('loadedmetadata',ir,{once:true});v.src=URL.createObjectURL(b)}catch{ir()}}
+lin.onclick=e=>{const b=e.target.closest('button');if(!b)return;callar();saltar(Math.max(0,L[b.dataset.i][2]-.3));v.scrollIntoView({block:'center'})};
+v.ontimeupdate=()=>{let k=-1;L.forEach((l,i)=>{if(v.currentTime>=l[2]-.35&&v.currentTime<l[2]+(l[0]==='N'?5:2.4))k=i});[...lin.children].forEach((b,i)=>b.classList.toggle('on',i===k&&!v.paused))};
+v.onplay=callar;
+
+// ---------- raqueta personalizada
+const P=[['Pista','#ff5240','#101a3a','#ddf247','#2340c8'],['Noche','#7a3ff2','#1d1238','#ffc83d','#f3ecff'],['Costa','#35b6ff','#0b2a5b','#ffffff','#ffc22e'],['Club','#ffc22e','#0b4a3c','#ffffff','#0f6b56']],K=['cara','marco','cinta','fondo'];
+let S={nombre:'Torneo de Primavera',frase:'Del 12 al 14 de marzo',f:'d',cara:P[1][1],marco:P[1][2],cinta:P[1][3],fondo:P[1][4]},mia=null;
+const claro=h=>{const c=[1,3,5].map(i=>{const x=parseInt(h.substr(i,2),16)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]>.2};
+const suave=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*.62+255*.38).toString(16).padStart(2,'0')).join('');
+function pinta(){$('pn').textContent=S.nombre||'Tu marca aquí';$('pd').textContent=S.frase;$('pre').style.background=S.fondo;$('pre').style.color=claro(S.fondo)?'#101a3a':'#fff';
+ mia={f:S.f,cara:S.cara,marco:S.marco,cinta:S.cinta,piel:suave(S.cara),cam:S.marco,det:S.cinta,pan:'#FFFFFF',zap:S.cinta,leg:1,anc:1};
+ K.forEach(k=>$('c-'+k).value=S[k]);for(const i of['nombre','frase'])if($(i).value!==S[i])$(i).value=S[i];
+ document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.f));
+ [...$('pal').children].forEach((b,i)=>b.setAttribute('aria-pressed',K.every((k,j)=>P[i][j+1]===S[k])));despierta(.2)}
+$('pal').innerHTML=P.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join('');
+$('pal').onclick=e=>{const b=e.target.closest('button');if(b){K.forEach((k,j)=>S[k]=P[b.dataset.p][j+1]);pinta()}};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.f=b.dataset.f;pinta()});
+K.forEach(k=>$('c-'+k).oninput=e=>{S[k]=e.target.value;pinta()});
+for(const i of['nombre','frase'])$(i).oninput=e=>{S[i]=e.target.value;pinta()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const ini=d=>{if(d&&d.cara)S={...S,...d};pinta()};
+pinta();actor($('cm'),'M',()=>mia);if(hot?.ready)hot.ready(ini);else if(hot?.data)ini(hot.data);
+}</script></body></html>

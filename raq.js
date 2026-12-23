@@ -97,7 +97,7 @@ function pista(c,wob=0){c.fillStyle=COB;c.fillRect(-2000,840,6000,2400);vallas(c
  for(const[x,g]of[[75,-1],[1845,1]]){const o=g<0?wob:0;c.beginPath();c.moveTo(x+o,330);c.lineTo(x+g*140+o,300);c.lineTo(x+g*140+o,1010);c.lineTo(x+o,846);c.closePath();c.fillStyle='rgba(255,255,255,.45)';c.fill();c.strokeStyle='#9FB0C8';c.lineWidth=5;c.stroke()}
  ln(c,6,W,[985,846],[925,1010])}
 function red(c){c.fillStyle='rgba(16,26,58,.35)';c.beginPath();c.moveTo(985,725);c.lineTo(985,846);c.lineTo(925,1010);c.lineTo(925,862);c.fill();for(let k=1;k<6;k++){const u=k/6;ln(c,2,'rgba(16,26,58,.45)',[985-60*u,725+137*u],[985-60*u,846+164*u]);ln(c,2,'rgba(16,26,58,.45)',[985,725+121*u],[925,862+148*u])}ln(c,10,W,[985,725],[925,862]);ln(c,9,INK,[985,718],[985,846]);ln(c,11,INK,[925,855],[925,1012])}
-const brillo=(c,p,dt,h=INK,r0=52)=>{const u=dt/.24;if(u<0||u>=1)return;for(let k=0;k<7;k++){const a=k/7*6.283+.3,r=r0+44*out(u),q=r+22*(1-u);ln(c,7*(1-u)+1,h,[p[0]+cos(a)*r,p[1]+sin(a)*r],[p[0]+cos(a)*q,p[1]+sin(a)*q])}};
+const brillo=(c,p,dt,h=INK,r0=52)=>{const u=dt/.24;if(u<0||u>=1)return;for(let k=0;k<7;k++){const a=k/7*6.283+.3,r=r0+44*out(u),q=r+22*(1-u);ln(c,7*(1-u),h,[p[0]+cos(a)*r,p[1]+sin(a)*r],[p[0]+cos(a)*q,p[1]+sin(a)*q])}};
 // ---------- peloteo: la bola sale siempre de la pala real de cada jugador
 class Peloteo{
  constructor(H,o={}){this.s=.72;this.y={R:918,G:918,...o.y};this.T=o.T;this.ch=o.ch||{R:CH.R,G:CH.G};this.H=o.T?[-1,0,1].flatMap(k=>H.map(h=>({...h,t:h.t+k*o.T}))):H;this.D={R:1,G:-1};this.ini=o.ini||{};
